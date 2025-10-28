@@ -1,0 +1,184 @@
+/* Enhanced Game Page Styles */
+
+/* Gradient animations for headers */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(-45deg, #3b82f6, #8b5cf6, #06b6d4, #10b981);
+  background-size: 400% 400%;
+  animation: gradient-shift 3s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Timer pulse animation */
+@keyframes timer-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.timer-urgent {
+  animation: timer-pulse 1s ease-in-out infinite;
+}
+
+/* Feedback animations */
+@keyframes feedback-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-enter {
+  animation: feedback-slide-in 0.3s ease-out;
+}
+
+/* Progress bar glow effect */
+@keyframes progress-glow {
+  0% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
+  }
+}
+
+.progress-active {
+  animation: progress-glow 2s ease-in-out infinite;
+}
+
+/* Card hover effects */
+.game-card {
+  transition: all 0.2s ease-in-out;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Button loading state */
+@keyframes button-loading {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.button-loading::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: button-loading 1s linear infinite;
+  margin-right: 8px;
+}
+
+/* Challenge difficulty indicators */
+.difficulty-easy {
+  border-left-color: #10b981;
+}
+
+.difficulty-medium {
+  border-left-color: #f59e0b;
+}
+
+.difficulty-hard {
+  border-left-color: #ef4444;
+}
+
+/* Gesture recognition status indicators */
+.gesture-status-detecting {
+  background: linear-gradient(45deg, #3b82f6, #06b6d4);
+}
+
+.gesture-status-recognized {
+  background: linear-gradient(45deg, #10b981, #059669);
+}
+
+.gesture-status-error {
+  background: linear-gradient(45deg, #ef4444, #dc2626);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .gradient-text {
+    font-size: 2rem;
+  }
+  
+  .game-card {
+    margin: 0 -1rem;
+  }
+}
+
+/* Dark mode specific adjustments */
+.dark .game-card {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .game-card:hover {
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .gradient-text,
+  .timer-urgent,
+  .progress-active,
+  .button-loading::before {
+    animation: none;
+  }
+  
+  .game-card {
+    transition: none;
+  }
+  
+  .game-card:hover {
+    transform: none;
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+.game-card:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .gradient-text {
+    background: none;
+    -webkit-text-fill-color: inherit;
+    color: inherit;
+  }
+}

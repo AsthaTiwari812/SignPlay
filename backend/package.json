@@ -1,0 +1,26 @@
+{
+  "name": "signplay-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SignPlay backend server",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "echo 'Backend build complete - no build step required for Node.js'",
+    "lint": "echo 'Backend linting - add ESLint configuration if needed'",
+    "clean": "echo 'Backend clean complete'",
+    "test": "echo 'Backend tests - add test framework if needed'"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "mongoose": "^7.5.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}

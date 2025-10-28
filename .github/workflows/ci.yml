@@ -1,0 +1,64 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+    
+    - name: Install dependencies
+      run: npm run install:full
+    
+    - name: Run tests
+      run: npm run test:suite
+      env:
+        MONGODB_URI: mongodb://localhost:27017/signplay_test
+        JWT_SECRET: test-secret-key
+        NODE_ENV: test
+    
+    - name: Build application
+      run: npm run build
+      env:
+        NODE_ENV: production
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Build Docker image
+      run: docker build -t signplay:latest .
+    
+    - name: Test Docker image
+      run: |
+        docker run -d --name test-container signplay:latest
+        sleep 30
+        docker logs test-container
+        docker stop test-container
